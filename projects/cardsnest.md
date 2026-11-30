@@ -1,14 +1,17 @@
 # CardsNest Case Study
 
-CardsNest is a credit-card discovery and wallet-tracking app for iOS and Android. Version 1.4.2 is live on the App Store; the 1.4.3 iOS release candidate has been uploaded to App Store Connect and is being prepared for review. The production source repository remains private; this page describes the product and engineering work without mirroring private source or release materials.
+CardsNest is a credit-card discovery, wallet, expense, and rewards app with native iOS and Android clients. It is available on the [App Store](https://apps.apple.com/app/id6775310510) and [Google Play](https://play.google.com/store/apps/details?id=com.cardsnest.android). The public listings were checked on November 29, 2026; the live iOS version was 1.5.1. Production source remains private.
 
 ## Product Summary
 
-CardsNest helps people compare U.S. credit cards and track the benefits on cards they already hold. The current live version keeps wallet records on the device without requiring an account. The 1.4.3 release candidate adds optional Apple or Google sign-in to sync selected wallet records across devices. CardsNest does not connect to bank accounts.
+CardsNest helps people compare U.S. credit cards, track benefits on cards they own, organize receipts and expenses, and estimate rewards. A three-question helper matches a user's goals, spending, and annual-fee preference to a suggested card with an explanation.
+
+Users can browse and keep a local wallet without an account. Optional Apple or Google sign-in supports wallet sync across iOS and Android, with iCloud wallet sync on Apple devices. The expense ledger and receipt images stay outside these sync services. CardsNest does not connect to bank accounts or submit credit-card applications.
 
 ## Public URLs
 
 - App Store: https://apps.apple.com/app/id6775310510
+- Google Play: https://play.google.com/store/apps/details?id=com.cardsnest.android
 - Marketing: https://cardsnest.tmslabs.net/
 - Privacy Policy: https://cardsnest.tmslabs.net/privacy
 - Support: https://cardsnest.tmslabs.net/support
@@ -16,39 +19,51 @@ CardsNest helps people compare U.S. credit cards and track the benefits on cards
 
 ## Technical Stack
 
-- SwiftUI iOS app and a native Java Android client
-- Local-first guest storage, with optional Cloudflare Worker and D1 account sync
+- Native iOS app built with SwiftUI, plus a WidgetKit credits widget
+- Native Android app built with Java and the Android SDK, using Gradle and JDK 17
+- On-device receipt recognition with Apple Vision/VisionKit on iOS and bundled ML Kit text recognition on Android
+- Local SQLite expense storage, CSV export, and separate JSON ledger backups
+- Cloudflare Worker and D1 service for optional account and wallet sync
 - Apple and Google sign-in with server-verified identities and device-bound handoff
 - English, Simplified Chinese, Traditional Chinese, and Spanish interfaces
-- Static marketing and support site deployed with Cloudflare Pages
-- Versioned public card and news feeds kept separate from private wallet records
+- Cloudflare Pages marketing/support site and versioned public card/news feeds
 
 ## Implementation Highlights
 
-- Built a searchable catalog of 185 credit cards with issuer, product, tier, and availability filters, plus side-by-side comparison for up to three cards.
-- Created wallet tracking for card dates, annual-fee recovery, recurring credits, editable estimated values, free-night awards, companion certificates, bonus goals, and usage history.
-- Kept guest use available without registration; added optional account sync, portable backups, sign-out, and account deletion in the 1.4.3 release candidate.
-- Added revision-aware per-record wallet merging so independent changes can sync without replacing an entire device snapshot in the 1.4.3 release candidate.
-- Bundled authentic card artwork where available and retained a local fallback for image failures.
-- Built public marketing, privacy, support, terms, and data-feed surfaces for the App Store product.
+- Expanded the searchable catalog to 369 card records in the reviewed release source. Added issuer and product filters, exact BOA/BofA issuer aliases, and comparison of up to three cards.
+- Built wallet tracking for card dates, annual-fee recovery, recurring credits, editable benefit estimates, free-night awards, companion certificates, bonus goals, and usage history.
+- Added source-linked protection comparisons for up to four exact card versions, plus optional records with separate coverage, notice, and document deadlines.
+- Built manual expense entry and camera/photo receipt recognition. OCR creates an editable draft so users can correct the merchant, date, currency, and amount before saving.
+- Added payment-card/category selection, personal/business/mixed-use labels, business-use allocation, merchant rules, and linked refunds. CSV exports and independent ledger backups support record keeping.
+- Created a rewards area that keeps estimated and confirmed points, miles, and cash back separate by rewards program. Saved card/rate snapshots preserve the context of an existing expense.
+- Redesigned card selection as one question per screen, followed by the recommendation and its reasons. Official and disclosed referral buttons show the destination card before navigation; multi-card issuer pages include explicit card-selection guidance.
+- Improved portrait, landscape, and expanded-display layouts so navigation and application buttons remain reachable.
+- Kept guest use available and implemented optional account sync, revision-aware record merging, wallet backups, sign-out, and account deletion.
 
 ## Privacy And Reliability Decisions
 
-The app never asks for bank credentials or full card numbers. Guest records remain on the device. When a user enables account sync, the service receives the sign-in email and selected wallet records over HTTPS; synced data is not end-to-end encrypted. Sign-in credentials are handled by Apple or Google, and provider passwords are not sent to CardsNest. Users can export a backup, sign out, and request account deletion.
+The app does not ask for bank credentials or full card numbers. Receipt recognition runs on the device, and receipt images are temporary; users retain their originals separately. Expense backups are distinct from wallet sync. Android expense screens retain screenshot protection.
 
-Public catalog and news updates use a versioned feed kept separate from account data so content changes can remain compatible with released clients. Benefit values and eligibility can change, so the app directs users to verify current terms with the card issuer.
+Guest wallet records remain on the device. When account sync is enabled, the service receives the sign-in email and selected wallet/protection records over HTTPS; synced data is not end-to-end encrypted. Apple and Google handle provider passwords.
+
+Public catalog/news feeds are versioned separately from private wallet records. Reward estimates do not represent an issuer's posted balance. Business-use labels organize records and do not determine tax deductibility. Referral links include compensation disclosure, and users review current issuer terms and eligibility before applying.
 
 ## Verification
 
-The iOS release candidate was archived and uploaded to App Store Connect. Android API 36 emulator checks cover catalog, tracking, navigation, persistence, import, and OAuth callback handling. The account service has automated checks for identity validation, replay protection, revisions, deletion, and portable records. A full native cross-platform sync walkthrough remains a separate release-validation item.
+Independent QA apps were used on iPhone and Pixel for native receipt and navigation flows, with additional simulator checks for search, layouts, and data preservation. iPhone checks also covered a delivered background reminder and a real Home Screen Widget updating from the QA app's shared data.
+
+In-place upgrade acceptance compared wallet records, expense tables, rewards snapshots, refund links, merchant rules, and profile identity before and after installation. Synthetic fixtures covered personal, business, mixed-use, multi-currency, and refund records; backup restore and SQLite integrity checks passed. The latest BOA-fix upgrade checks used isolated simulators and did not replace a production installation.
+
+The account service has automated identity, replay-protection, revision, deletion, and portable-record checks. A complete live provider-login and cross-device/iCloud sync walkthrough is not established by the reviewed QA evidence and is not claimed here.
 
 ## What I Owned
 
-- Product scope, information architecture, and localization
-- iOS and Android clients, wallet data model, and cross-device merge behavior
-- Optional account service and public marketing/support site
-- Card-data quality workflow, App Store materials, and release operations
+- Product scope, information architecture, localization, and interaction design
+- Native iOS and Java Android clients, receipt flows, ledger, and rewards model
+- Card matching, official/referral application guidance, and data-quality workflow
+- Optional account service, record-merge behavior, and public marketing/support site
+- Isolated QA, upgrade verification, store materials, privacy declarations, and release operations
 
 ## Safe Review Notes
 
-The private production repository is not mirrored here. This case study excludes source code, credentials, account and team identifiers, customer data, local build artifacts, private commit history, and unpublished operational configuration.
+The private production repository is not mirrored here. This case study excludes private source code, credentials, account/team identifiers, customer records, local build artifacts, private commit history, and unpublished operational configuration. Public store availability is reported separately from the scope of engineering acceptance evidence.
