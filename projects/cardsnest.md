@@ -8,6 +8,25 @@ CardsNest helps people compare U.S. credit cards, track benefits on cards they o
 
 Users can browse and keep a local wallet without an account. Optional Apple or Google sign-in supports wallet sync across iOS and Android, with iCloud wallet sync on Apple devices. The expense ledger and receipt images stay outside these sync services. CardsNest does not connect to bank accounts or submit credit-card applications.
 
+## Product Screenshots
+
+These are real, unedited captures from independent QA builds, using synthetic receipts, ledger records, and example questionnaire answers. Card artwork is public catalog imagery. Select a screenshot to view it at full size.
+
+### Receipts, expenses, and rewards (iOS)
+
+| Receipt recognition and review | Personal/business expense ledger | Rewards by program |
+| --- | --- | --- |
+| <a href="../assets/cardsnest/ios-receipt-review.png"><img src="../assets/cardsnest/ios-receipt-review.png" alt="iOS receipt draft showing synthetic QA CAFE, USD 23.45, Dining category and Personal purpose" width="250"></a> | <a href="../assets/cardsnest/ios-expense-ledger.png"><img src="../assets/cardsnest/ios-expense-ledger.png" alt="iOS QA ledger showing synthetic business and mixed-use expenses with a separate business-use amount" width="250"></a> | <a href="../assets/cardsnest/ios-rewards.png"><img src="../assets/cardsnest/ios-rewards.png" alt="iOS rewards area showing estimated and confirmed Ultimate Rewards points from synthetic QA records" width="250"></a> |
+| OCR fills an editable draft for review before saving. | Business-use allocation stays visible alongside the expense. | Estimated and confirmed rewards remain separate. |
+
+### Three-question card selection (native Android)
+
+| 1. Goal | 2. Spending | 3. Annual-fee preference | Recommendation |
+| --- | --- | --- | --- |
+| <a href="../assets/cardsnest/android-card-helper-step-1.png"><img src="../assets/cardsnest/android-card-helper-step-1.png" alt="Native Android card helper question 1 showing personal or business cash-back and travel goals" width="180"></a> | <a href="../assets/cardsnest/android-card-helper-step-2.png"><img src="../assets/cardsnest/android-card-helper-step-2.png" alt="Native Android card helper question 2 showing spending categories with Dining selected" width="180"></a> | <a href="../assets/cardsnest/android-card-helper-step-3.png"><img src="../assets/cardsnest/android-card-helper-step-3.png" alt="Native Android card helper question 3 showing annual-fee preferences with zero annual fee selected" width="180"></a> | <a href="../assets/cardsnest/android-card-recommendation.png"><img src="../assets/cardsnest/android-card-recommendation.png" alt="Native Android recommendation showing the matched card, reasons and official-offer entry" width="180"></a> |
+
+The flow presents one question per screen, then explains the match and identifies the card to select on the issuer page.
+
 ## Public URLs
 
 - App Store: https://apps.apple.com/app/id6775310510
