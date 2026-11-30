@@ -11,7 +11,7 @@ This repository is designed for recruiters, hiring managers, and collaborators w
 | [Investor Lab](projects/investor-lab.md) | SwiftUI iOS + responsive web + local Python/SQLite backend | **Private beta / personal testing** | Explainable stock research, options and day-trade planning, Web/iOS sync, append-only journal, safety-gated Alpaca Paper execution |
 | [Study Softtrack](projects/study-softtrack.md) | React / TypeScript + Capacitor iOS + Swift integrations | **Private personal testing** | Editable study plans, daily checklists, context-aware scheduling, iOS and Apple Reminders, recoverable iCloud file backups |
 | [Voyva](projects/voyva.md) | Expo / React Native + web + Cloudflare Workers | **Live on the App Store** (v1.2) and the web | AI itinerary editing by voice, patch-op architecture that edits a 53-day trip in ~2s, multi-provider LLM failover, server-side audio DSP |
-| [CardsNest](projects/cardsnest.md) | SwiftUI iOS + native Android + optional sync service | **v1.4.2 live; v1.4.3 prepared for review** | 185-card catalog and benefit tracking; upcoming guest mode with optional Apple/Google wallet sync |
+| [CardsNest](projects/cardsnest.md) | SwiftUI iOS + native Java / Android SDK + Cloudflare Worker/D1 | **Live on the App Store (v1.5.1) and Google Play** | Card comparison, benefit tracking, on-device receipt OCR, personal/business expenses, rewards tracking, and a three-question card helper |
 | [SWE Practice Project](projects/swe-practice-project.md) | Public practice repository | Public | Repository for software engineering practice and project experiments |
 
 Voyva and CardsNest are published by Trinity Management Services LLC and were taken from idea to App Store single-handedly — product, design, iOS, web, backend, review submissions and release process.
@@ -33,6 +33,8 @@ I keep some production repositories private because they may include full app so
 
 - Voyva on the App Store: https://apps.apple.com/app/id6774875723
 - Voyva web app: https://app.voyva.app
+- CardsNest on the App Store: https://apps.apple.com/app/id6775310510
+- CardsNest on Google Play: https://play.google.com/store/apps/details?id=com.cardsnest.android
 - CardsNest site: https://cardsnest.tmslabs.net/
 - CardsNest privacy: https://cardsnest.tmslabs.net/privacy
 - CardsNest support: https://cardsnest.tmslabs.net/support
