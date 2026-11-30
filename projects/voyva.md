@@ -24,7 +24,7 @@ Most trip planners are forms: pick a date, fill a field, repeat. Voyva's premise
 ## Architecture
 
 ```
-iOS (Expo/RN)  ─┐                      ┌─ Groq ─ Gemini ─ Workers AI ─ DeepSeek
+iOS (Expo/RN)  ─┐                      ┌─ Groq ─ Gemini ─ Workers AI ─ Gemini Flash-Lite ─ DeepSeek
                  ├─ Cloudflare Worker ──┤   (ordered chain, first to answer wins)
 Web (React/Vite)─┘   quotas · cache     └─ ElevenLabs → PCM gain → WAV
                             │
@@ -45,7 +45,7 @@ Applying them is deliberately forgiving in one direction and strict in the other
 
 ### A provider chain, because free tiers move
 
-Cerebras announced its free tier would convert to paid credits. Rather than swap one hardcoded provider for another, requests now walk an ordered list — Groq → Gemini → Cerebras → Cloudflare Workers AI → DeepSeek — and take the first usable answer. Providers with no key configured are skipped, so adding or retiring one is a secret change with no deploy.
+Cerebras announced its free tier would convert to paid credits. Rather than swap one hardcoded provider for another, requests now walk an ordered list — Groq → Gemini → Cloudflare Workers AI → Gemini Flash-Lite → DeepSeek — and take the first usable answer. Providers with no key configured are skipped, so adding or retiring one is a secret change with no deploy.
 
 The failure mode this creates is silence: a misconfigured provider is indistinguishable from an absent one, and a retired model name once served zero traffic for a full day without raising a single error. A daily canary now runs one probe through the same code path production uses and records which provider actually answered, exposed at a `/health` endpoint.
 
@@ -69,7 +69,7 @@ Native audio players fetch the same URL two to four times (probe, then ranged re
 | Web | React + Vite, PWA, deployed on Cloudflare Pages |
 | Backend | Cloudflare Workers + KV (rate limits, quotas, audio cache) |
 | Data | Supabase (auth + sync), AsyncStorage / localStorage offline-first |
-| AI | Groq · Gemini · Cloudflare Workers AI · DeepSeek, OpenAI-compatible chain |
+| AI | Groq · Gemini · Cloudflare Workers AI · Gemini Flash-Lite · DeepSeek, OpenAI-compatible chain |
 | Voice | expo-speech-recognition (on-device STT), ElevenLabs TTS via Worker |
 | Payments | RevenueCat (subscriptions, promotional entitlements) |
 | Delivery | EAS Update — JS ships over the air across three runtime versions |
